@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Nash Baughman</title>
+<meta name="description" content="Research by Nash Baughman: brain-wide activity after psychedelics. Posters, talks and awards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b1826'/%3E%3Ccircle cx='13' cy='15' r='9' fill='%2350d9c4'/%3E%3Ccircle cx='20' cy='18' r='8' fill='%23ff9872' opacity='.86'/%3E%3C/svg%3E">
+<script>
+  /* theme before first paint: 'nb-theme' = 'light' | 'dark'; absent = follow the system */
+  (function () { try { var t = localStorage.getItem('nb-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ===== Research: the time so far on one axis, then the work as citations ===== */
+  .arc { position: relative; isolation: isolate; margin: clamp(1.8rem, 5vh, 3rem) 0 0; }
+  .arc::before { content: ""; position: absolute; z-index: -1; inset: -1.2rem -2.4rem -1.2rem -2.4rem; border-radius: 2.4rem;
+    background: var(--slide); opacity: 0.9; filter: blur(18px); pointer-events: none; }
+  .rail { --up: 5.4rem; --down: 5.4rem; position: relative; height: calc(var(--up) + var(--down)); margin: 0 4.2rem 0 0.4rem; }
+  .rail::before, .rail::after { content: ""; position: absolute; left: 0; right: 0; top: var(--up); height: 1px; }
+  .rail::before { background: var(--hairline); }
+  .rail::after { background: var(--dapi); opacity: 0.7; transform-origin: 0 50%; animation: rail-x 1300ms var(--ease-out) both; }
+  @keyframes rail-x { from { transform: scaleX(0); } }
+  .ticks i { position: absolute; left: calc(var(--x) * 100%); top: var(--up); width: 1px; height: 5px; margin-top: -2px; background: var(--ink); opacity: 0.22; }
+  .ticks i.jan { height: 11px; margin-top: -5px; opacity: 0.4; }
+  .evs { margin: 0; padding: 0; list-style: none; }
+  .ev { position: absolute; left: calc(var(--x) * 100%); top: var(--up); }
+  .ev .pt { position: absolute; z-index: 1; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--dapi);
+    box-shadow: 0 0 0 3px var(--slide); transition: transform 240ms var(--ease-out);
+    animation: pt-in 420ms var(--ease-out) both; animation-delay: calc(var(--x) * 1050ms + 120ms); }
+  @keyframes pt-in { from { transform: scale(0); } }
+  .ev.now .pt { background: var(--slide); box-shadow: inset 0 0 0 1.5px var(--dapi), 0 0 0 3px var(--slide); }
+  /* a label hangs off its point on a hairline stem, above or below the axis */
+  .ev .lb { position: absolute; left: -0.5px; padding-left: 0.65rem; border-left: 1px solid var(--hairline);
+    animation: lb-in 480ms var(--ease-out) both; animation-delay: calc(var(--x) * 1050ms + 220ms); }
+  .ev[data-side="up"] .lb { bottom: 0; padding-bottom: var(--stem, 0.95rem); }
+  .ev[data-side="down"] .lb { top: 0; padding-top: var(--stem, 0.95rem); }
+  .ev.now .lb, .ev[data-anchor="l"] .lb { left: auto; right: -0.5px; padding-left: 0; padding-right: 0.65rem; border-left: 0; border-right: 1px solid var(--hairline); }
+  @keyframes lb-in { from { opacity: 0; } }
+  .tx { display: grid; justify-items: start; row-gap: 0.16rem; width: max-content; max-width: 11.5rem; }
+  .ev.now .tx, .ev[data-anchor="l"] .tx { justify-items: end; text-align: right; }
+  .tx .nm { font: 500 0.88rem/1.25 var(--font-ui); color: var(--ink); text-wrap: balance; }
+  .tx .sub { font: 400 0.78rem/1.3 var(--font-ui); color: var(--ink-soft); }
+  .tx time { font: 400 0.68rem/1.2 var(--font-mono); letter-spacing: 0.02em; color: var(--ink-soft); white-space: nowrap; }
+  .tx a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.22em;
+    transition: color 180ms var(--ease-out), text-decoration-color 180ms var(--ease-out); }
+  .tx a.sub { text-decoration-color: var(--hairline); }
+  .tx .ar { margin-left: 0.2em; font-size: 0.82em; color: var(--ink-soft); }
+  @media (hover: hover) {
+    .tx a:hover { color: var(--dapi); text-decoration-color: currentColor; }
+    .ev:has(a.nm:hover) .pt { transform: scale(1.5); }
+  }
+  .tx a:focus-visible { outline: 2px solid var(--dapi); outline-offset: 3px; border-radius: 2px; }
+  .ev:has(a.nm:focus-visible) .pt { transform: scale(1.5); }
+
+  /* ---- the work, listed the way publications are ---- */
+  .index { margin-top: clamp(2.6rem, 7vh, 4rem); }
+  .cat { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 2rem; padding: 0.95rem 0 1.1rem; border-top: 1px solid var(--hairline); }
+  .cat-head { padding-top: 0.62rem; }
+  .cat h2 { margin: 0; font: 500 var(--step--1)/1.3 var(--font-ui); color: var(--ink); }
+  .pubs { margin: 0; padding: 0; list-style: none; }
+  .pub { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: baseline; margin: 0 -0.6rem; padding: 0.5rem 0.6rem;
+    border-radius: 6px; scroll-margin-top: 35vh; }
+  .cite { margin: 0; max-width: 44em; font: 400 1.04rem/1.5 var(--font-body); color: var(--ink-soft); text-wrap: pretty; }
+  .cite p { margin: 0; }
+  .at { margin-top: 0.3rem; }
+  .at-h { font: 500 0.74rem/1.3 var(--font-ui); color: var(--ink-soft); }
+  .at ul { margin: 0.1rem 0 0; padding: 0; list-style: none; font-size: 0.96rem; }
+  .cite b { font-weight: 600; color: var(--ink); }
+  .cite .ti { color: var(--ink); }
+  .cite a.ti { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 0.22em;
+    transition: color 180ms var(--ease-out), text-decoration-color 180ms var(--ease-out); }
+  .cite a.ti::after { content: " \2197"; font: 400 0.76em/1 var(--font-ui); color: var(--ink-soft); }
+  @media (hover: hover) { .cite a.ti:hover { color: var(--dapi); text-decoration-color: currentColor; } }
+  .cite a.ti:focus-visible { outline: 2px solid var(--dapi); outline-offset: 3px; border-radius: 2px; }
+  .when { font: 400 0.76rem/1.3 var(--font-mono); color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pub:target { animation: hit 1800ms var(--ease-out); }
+  @keyframes hit { from { background: color-mix(in srgb, var(--dapi) 18%, transparent); } }
+
+  /* narrow: the axis turns vertical; the space between points still follows the time between them */
+  @media (max-width: 1199px) {
+    .arc::before { inset: -1rem -0.8rem; }
+    .rail { height: auto; margin: 0; }
+    .rail::before, .rail::after, .ticks { display: none; }
+    .ev { --pad: calc(0.35rem + var(--g) * 0.3rem); --dot: calc(var(--pad) + 0.1rem + 5px); position: relative; left: auto; top: auto;
+      padding: var(--pad) 0 0 1.35rem; }
+    .ev:first-child { --pad: 0rem; }
+    .ev .pt { left: calc(0.3rem - 5px); top: calc(var(--pad) + 0.1rem); animation-delay: calc(var(--x) * 900ms + 120ms); }
+    /* the line comes in two pieces per point, above and below it, so it runs from the first point to the last */
+    .ev::before, .ev::after { content: ""; position: absolute; left: calc(0.3rem - 0.5px); width: 1px; background: var(--dapi); opacity: 0.6;
+      transform-origin: 50% 0; animation: seg 380ms linear both; }
+    .ev::before { top: 0; height: var(--dot); animation-delay: calc(var(--x) * 900ms - 280ms); }
+    .ev::after { top: var(--dot); bottom: 0; animation-delay: calc(var(--x) * 900ms + 100ms); }
+    .ev:first-child::before, .ev:last-child::after { display: none; }
+    @keyframes seg { from { transform: scaleY(0); } }
+    .ev[data-side] .lb { position: static; padding: 0; border: 0; animation-delay: calc(var(--x) * 900ms + 200ms); }
+    .tx, .ev.now .tx, .ev[data-anchor="l"] .tx { width: auto; max-width: none; justify-items: start; text-align: left; }
+    .tx time { order: -1; }
+  }
+  @media (max-width: 700px) {
+    .cat { grid-template-columns: 1fr; padding-top: 0.9rem; }
+    .cat-head { padding: 0 0 0.3rem; }
+    .pub { grid-template-columns: 1fr; row-gap: 0.1rem; }
+    .when { grid-row: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail::after, .ev::before, .ev::after, .ev .pt, .ev .lb, .pub:target { animation: none; }
+    .ev .pt, .tx a, .cite a.ti { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="ground ground--band" id="ground" aria-hidden="true"></div>
+<header class="site-header on-ground">
+  <nav class="nav" aria-label="Primary">
+    <ul>
+      <li><a href="../index.html"><span class="label">Home</span></a></li>
+      <li><a href="../projects/index.html"><span class="label">Projects</span></a></li>
+      <li><a class="research" id="nav-research" href="../research/index.html" aria-current="page"><span class="label">Research</span></a></li>
+    </ul>
+  </nav>
+  <a class="wordmark" href="../index.html">Nash Baughman</a>
+</header>
+<main class="page on-ground">
+  <h1 class="page-title" data-clear>Research</h1>
+  <figure class="arc" aria-label="Research timeline, June 2025 to now">
+      <div class="rail">
+        <div class="ticks" aria-hidden="true"><i style="--x:0.0000"></i><i style="--x:0.0543"></i><i style="--x:0.1085"></i><i style="--x:0.1628"></i><i style="--x:0.2171"></i><i style="--x:0.2714"></i><i style="--x:0.3256"></i><i class="jan" style="--x:0.3799"></i><i style="--x:0.4342"></i><i style="--x:0.4884"></i><i style="--x:0.5427"></i><i style="--x:0.5970"></i><i style="--x:0.6512"></i><i style="--x:0.7055"></i><i style="--x:0.7598"></i><i style="--x:0.8141"></i><i style="--x:0.8683"></i><i style="--x:0.9226"></i><i style="--x:0.9769"></i></div>
+        <ol class="evs">
+          <li class="ev" data-side="up" style="--x:0.0196; --g:0.36"><i class="pt"></i><span class="lb"><span class="tx"><span class="nm">Joined a neuroscience lab</span><time datetime="2025-06-12">Jun 2025</time></span></span></li>
+          <li class="ev" data-side="down" style="--x:0.1646; --g:2.67"><i class="pt"></i><span class="lb"><span class="tx"><span class="nm">Learned a neuroimaging analysis workflow</span><a class="sub" href="https://forum.image.sc/t/abba-braian-tutorial-presentation/116238">Created a protocol<span class="ar" aria-hidden="true">&#8599;</span></a><time datetime="2025-09-02">Sep 2025</time></span></span></li>
+          <li class="ev" data-side="up" style="--x:0.2633; --g:1.82"><i class="pt"></i><span class="lb"><span class="tx"><span class="nm">First poster</span><a class="sub" href="#p-retreat">PHCO Retreat</a><time datetime="2025-10-27">Oct 2025</time></span></span></li>
+          <li class="ev" data-side="down" style="--x:0.3906; --g:2.34"><i class="pt"></i><span class="lb"><span class="tx"><a class="nm" href="https://forum.image.sc/t/braian-cellpose-sam-cell-detection-scripts/118389">Cellpose-SAM scripts<span class="ar" aria-hidden="true">&#8599;</span></a><time datetime="2026-01-07">Jan 2026</time></span></span></li>
+          <li class="ev" data-side="up" style="--x:0.4884; --g:1.80"><i class="pt"></i><span class="lb"><span class="tx"><span class="nm">Developed a novel image analysis method</span><a class="sub" href="../projects/langslice/index.html">LangSlice</a><time datetime="2026-03-01">Mar 2026</time></span></span></li>
+          <li class="ev" data-side="down" style="--x:0.5445; --g:1.03"><i class="pt"></i><span class="lb"><span class="tx"><span class="nm">UNC Summer Fellowship</span><a class="sub" href="https://www.med.unc.edu/pharm/summer-undergraduate-research/">CSFP<span class="ar" aria-hidden="true">&#8599;</span></a><time datetime="2026-04-02">Apr 2026</time></span></span></li>
+          <li class="ev" data-side="up" style="--x:0.6183; --g:1.36"><i class="pt"></i><span class="lb"><span class="tx"><span class="nm">NCSU Project Supply Grant</span><a class="sub" href="https://undergradresearch.dasa.ncsu.edu/project-supply-grants/">OUR<span class="ar" aria-hidden="true">&#8599;</span></a><time datetime="2026-05-13">May 2026</time></span></span></li>
+          <li class="ev" data-side="down" style="--x:0.7429; --g:2.30"><i class="pt"></i><span class="lb"><span class="tx"><a class="nm" href="https://www.med.unc.edu/biostar/about-us/what-we-do/genesis/">GENESIS Symposium<span class="ar" aria-hidden="true">&#8599;</span></a><time datetime="2026-07-22">Jul 2026</time></span></span></li>
+          <li class="ev" data-side="up" style="--x:0.7447; --g:0.03"><i class="pt"></i><span class="lb"><span class="tx"><a class="nm" href="#t-csfp">First talk</a><time datetime="2026-07-23">Jul 2026</time></span></span></li>
+          <li class="ev" data-side="down" style="--x:0.7589; --g:0.26"><i class="pt"></i><span class="lb"><span class="tx"><a class="nm" href="https://undergradresearch.dasa.ncsu.edu/summer-undergraduate-research-creativity-symposium/">NCSU Summer Symposium<span class="ar" aria-hidden="true">&#8599;</span></a><time datetime="2026-07-31">Jul 2026</time></span></span></li>
+          <li class="ev now" data-side="up" style="--x:1.0000; --g:4.44"><i class="pt"></i><span class="lb"><span class="tx"><a class="nm" href="../projects/langslice/index.html">Senior thesis: LangSlice</a><time datetime="2026-12">Now</time></span></span></li>
+        </ol>
+      </div>
+    </figure>
+  <div class="index">
+    <section class="cat" aria-labelledby="r-0">
+      <div class="cat-head"><h2 id="r-0">Posters</h2></div>
+      <ol class="pubs">
+        <li class="pub" id="p-csfp"><div class="cite"><p><span class="au"><b>Baughman N</b>, …, Walsh JJ.</span> <span class="ti">“Brain-wide activity induced by LSD and 9,10-dihydro-LSD.”</span></p><div class="at"><span class="at-h">Presented at:</span><ul><li>GENESIS Symposium, Carolina Summer Fellowship Program, UNC Chapel Hill, Jul 2026.</li><li>NC State Summer Undergraduate Research &amp; Creativity Symposium, Jul 2026.</li></ul></div></div><span class="when">Jul 2026</span></li>
+        <li class="pub" id="p-retreat"><div class="cite"><p><span class="au">Tilton H, <b>Baughman N</b>, …, Walsh JJ.</span> <span class="ti">“The dose makes the trip: dose-dependent hallucinogenic effects of an LSD analog.”</span></p><div class="at"><span class="at-h">Presented at:</span><ul><li>UNC Department of Pharmacology Research Retreat, Oct 2025.</li><li>International Society for Research on Psychedelics Biennial Conference, New Orleans, Feb 2026.</li></ul></div></div><span class="when">Oct 2025</span></li>
+      </ol>
+    </section>
+    <section class="cat" aria-labelledby="r-1">
+      <div class="cat-head"><h2 id="r-1">Talks</h2></div>
+      <ol class="pubs">
+        <li class="pub" id="t-csfp"><div class="cite"><p><span class="au"><b>Baughman N</b>.</span> <span class="ti">“Brain-wide activity induced by LSD and 9,10-dihydro-LSD.”</span> <span class="ve">Oral presentation, Carolina Summer Fellowship Program, UNC Chapel Hill.</span></p></div><span class="when">Jul 2026</span></li>
+      </ol>
+    </section>
+    <section class="cat" aria-labelledby="r-2">
+      <div class="cat-head"><h2 id="r-2">Awards</h2></div>
+      <ol class="pubs">
+        <li class="pub" id="a-fellowship"><p class="cite"><a class="ti" href="https://www.med.unc.edu/pharm/summer-undergraduate-research/">UNC Pharmacology Summer Undergraduate Research Fellowship</a> <span class="ve">$4,600 stipend.</span></p><span class="when">2026</span></li>
+        <li class="pub" id="a-grant"><p class="cite"><a class="ti" href="https://undergradresearch.dasa.ncsu.edu/project-supply-grants/">NC State Undergraduate Research Project Supply Grant</a> <span class="ve">$1,500.</span></p><span class="when">2026</span></li>
+      </ol>
+    </section>
+  </div>
+</main>
+<footer class="site-footer on-ground">
+  <button class="scalebar" type="button" aria-label="Scale bar: 25 micrometres at the focal plane"><i></i>25 µm</button>
+  <span class="colophon"><span>© 2026 Nash Baughman</span>
+  <details class="credits"><summary>Cell data</summary>
+    <p>This simulated patch of nucleus accumbens combines reconstructed dendrites and local axons with modeled interneuron axons. Dendrites: Park et al. 2025, <i>Nat Neurosci</i> (Dendritome) and the Yang lab, via <a href="https://neuromorpho.org">NeuroMorpho.Org</a> (CC BY 4.0). Local axons: Peng et al. 2021, <i>Nature</i> (SEU-ALLEN), via <a href="https://neuroxiv.org">NeuroXiv</a>. Cholinergic interneuron: Hjorth et al. 2020, <i>PNAS</i>, via <a href="https://ebrains.eu">EBRAINS</a> (CC BY-SA 4.0). Placed at real density and wired by touch detection after Snudda (Hjorth et al. 2021). Circuit data CC BY-SA 4.0.<br>Optics: an idealized in vivo view. Fluorescence is shown as a maximum-intensity projection of optical sections; the focus control narrows the stack. jRGECO1a and GCaMP6f appear in false color, with PSD-95 tags in spine heads and gephyrin tags on dendrites. Spectra from <a href="https://www.fpbase.org">FPbase</a>. Brightfield shows the same volume as an immunostain with a nuclear counterstain.</p>
+  </details></span>
+  <span class="status" role="status"></span>
+</footer>
+
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to fluorescence view (dark)">
+  <span class="path-name" aria-hidden="true"></span>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><circle class="field-stop" cx="16" cy="16" r="14.5" fill="none" stroke="currentColor"/><circle class="filter-a" cx="13" cy="14" r="8"/><circle class="filter-b" cx="19" cy="18" r="7"/></svg>
+</button>
+
+<script src="../assets/site.js"></script>
+<script type="module" data-objective="../assets/simneuron-field.js">const url = document.querySelector("[data-objective]").dataset.objective; (window.requestIdleCallback || setTimeout)(() => import(new URL(url, document.baseURI).href), {timeout: 900});</script>
+<script>
+(() => {
+  const rail = document.querySelector(".arc .rail"); if (!rail) return;
+  const evs = [...rail.querySelectorAll(".ev")].reverse(), wide = matchMedia("(min-width: 1200px)");
+  const BASE = 15, HGAP = 14, VGAP = 10;
+  function lay() {
+    if (!wide.matches) return;
+    const placed = { up: [], down: [] }, ext = { up: 0, down: 0 }, W = rail.offsetWidth, xs = evs.map(e => e.offsetLeft);
+    let next = "up";
+    for (const e of evs) {
+      const tx = e.querySelector(".tx"), w = tx.offsetWidth + 11, h = tx.offsetHeight, x = e.offsetLeft;
+      // reaching left only over empty axis keeps every earlier point free to place
+      const anchors = e.classList.contains("now") ? ["l"] : xs.some(p => p < x && p > x - w - 8) ? ["r"] : ["r", "l"];
+      let best = null;
+      for (const side of [next, next === "up" ? "down" : "up"]) for (const a of anchors) {
+        const lo = a === "r" ? x : x - w, hi = a === "r" ? x + w : x;
+        if (lo < -6 || hi > W + 56) continue;
+        const P = placed[side], levels = [BASE, ...P.map(b => b.L + b.h + VGAP)].sort((p, q) => p - q);
+        for (const L of levels) {
+          if (best && L >= best.L) break;
+          const ok = P.every(b => {
+            if (b.lo < hi + HGAP && lo < b.hi + HGAP && L < b.L + b.h + VGAP && b.L < L + h + VGAP) return false;  // labels collide
+            if (b.lo - 6 < x && x < b.hi + 6 && b.L < L) return false;        // my stem would cut through it
+            if (lo - 6 < b.x && b.x < hi + 6 && L < b.L + b.h) return false;  // its stem would cut through me
+            return true;
+          });
+          if (ok) { best = { side, a, lo, hi, L }; break; }
+        }
+      }
+      if (!best) {   // nowhere clean: top of the stack on the alternating side
+        const P = placed[next]; best = { side: next, a: "r", lo: x, hi: x + w, L: Math.max(BASE, ...P.map(b => b.L + b.h + VGAP)) };
+      }
+      placed[best.side].push({ ...best, x, h }); ext[best.side] = Math.max(ext[best.side], best.L + h);
+      e.dataset.side = best.side; e.dataset.anchor = best.a; e.style.setProperty("--stem", best.L + "px");
+      next = best.side === "up" ? "down" : "up";
+    }
+    rail.style.setProperty("--up", ext.up + 6 + "px"); rail.style.setProperty("--down", ext.down + 6 + "px");
+  }
+  lay(); if (document.fonts) document.fonts.ready.then(lay);
+  let raf = 0; addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(lay); });
+})();
+</script>
+</body>
+</html>
