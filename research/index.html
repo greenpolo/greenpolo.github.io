@@ -168,7 +168,7 @@
   <button class="scalebar" type="button" aria-label="Scale bar: 25 micrometres at the focal plane"><i></i>25 µm</button>
   <span class="colophon"><span>© 2026 Nash Baughman</span>
   <details class="credits"><summary>Cell data</summary>
-    <p>This simulated patch of nucleus accumbens combines reconstructed dendrites and local axons with modeled interneuron axons. Dendrites: Park et al. 2025, <i>Nat Neurosci</i> (Dendritome) and the Yang lab, via <a href="https://neuromorpho.org">NeuroMorpho.Org</a> (CC BY 4.0). Local axons: Peng et al. 2021, <i>Nature</i> (SEU-ALLEN), via <a href="https://neuroxiv.org">NeuroXiv</a>. Cholinergic interneuron: Hjorth et al. 2020, <i>PNAS</i>, via <a href="https://ebrains.eu">EBRAINS</a> (CC BY-SA 4.0). Placed at real density and wired by touch detection after Snudda (Hjorth et al. 2021). Circuit data CC BY-SA 4.0.<br>Optics: an idealized in vivo view. Fluorescence is shown as a maximum-intensity projection of optical sections; the focus control narrows the stack. jRGECO1a and GCaMP6f appear in false color, with PSD-95 tags in spine heads and gephyrin tags on dendrites. Spectra from <a href="https://www.fpbase.org">FPbase</a>. Brightfield shows the same volume as an immunostain with a nuclear counterstain.</p>
+    <p>This simulated patch of nucleus accumbens combines reconstructed dendrites and local axons with modeled interneuron axons. Dendrites: Park et al. 2025, <i>Nat Neurosci</i> (Dendritome) and the Yang lab, via <a href="https://neuromorpho.org">NeuroMorpho.Org</a> (CC BY 4.0). Local axons: Peng et al. 2021, <i>Nature</i> (SEU-ALLEN), via <a href="https://neuroxiv.org">NeuroXiv</a>. Cholinergic interneuron: Hjorth et al. 2020, <i>PNAS</i>, via <a href="https://ebrains.eu">EBRAINS</a> (CC BY-SA 4.0). Placed at real density and wired by touch detection after Snudda (Hjorth et al. 2021). Circuit data CC BY-SA 4.0.<br>Optics: simulated light-sheet fluorescence, with a gentler blur than a real objective's. The focus control moves the focal plane and narrows the section. jRGECO1a and GCaMP6f appear in false color, with PSD-95 tags in spine heads and gephyrin tags on dendrites. Spectra from <a href="https://www.fpbase.org">FPbase</a>. Brightfield shows the same cells as a Golgi-Cox stain.</p>
   </details></span>
   <span class="status" role="status"></span>
 </footer>
@@ -179,7 +179,7 @@
 </button>
 
 <script src="../assets/site.js"></script>
-<script type="module" data-objective="../assets/simneuron-field.js">const url = document.querySelector("[data-objective]").dataset.objective; (window.requestIdleCallback || setTimeout)(() => import(new URL(url, document.baseURI).href), {timeout: 900});</script>
+<script type="module" data-objective="../assets/neuropil.js">const url = document.querySelector("[data-objective]").dataset.objective; (window.requestIdleCallback || setTimeout)(() => import(new URL(url, document.baseURI).href), {timeout: 900});</script>
 <script>
 (() => {
   const rail = document.querySelector(".arc .rail"); if (!rail) return;
